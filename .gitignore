@@ -3,3 +3,8 @@ dist/
 playwright-report/
 test-results/
 .DS_Store
+
+# Investment Learning encryption workspace (never commit plaintext)
+.staticrypt.json
+*.plaintext.html
+src/private/

@@ -2,13 +2,19 @@
   "name": "zhalgas-personal-site",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "build": "node scripts/build.mjs",
     "test": "node --test tests/*.test.mjs",
     "check": "node scripts/build.mjs --check && node scripts/check.mjs && npm test",
     "test:browser": "playwright test",
-    "serve": "node scripts/serve.mjs"
+    "serve": "node scripts/serve.mjs",
+    "encrypt:invest": "node scripts/encrypt-invest.mjs"
   },
-  "devDependencies": { "@playwright/test": "1.63.0" }
+  "devDependencies": {
+    "@playwright/test": "1.63.0",
+    "staticrypt": "3.5.4"
+  }
 }

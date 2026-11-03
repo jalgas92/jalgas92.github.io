@@ -25,6 +25,19 @@ After editing source content, run `npm run build` and commit the source changes 
 
 New image providers must be allowed in both `scripts/render.mjs` and the shared layout's image content security policy. Existing HTTPS cover sources are preserved. Titles and authors are HTML-escaped by the renderer.
 
+
+## Investment Learning (password-protected)
+
+`invest.html` is a StatiCrypt-encrypted page (AES-256 via StatiCrypt, client-side decrypt). Plaintext listings and PDFs are never committed. To regenerate:
+
+```sh
+# INVEST_PAGE_PASSWORD and INVEST_PDF_DIR (manifest.json + files) required; never commit either
+npm run encrypt:invest
+npm run build
+```
+
+Nav label: **invest**. The gate page sends `noindex`; there is no sitemap entry.
+
 ## Verification and publishing
 
 `npm run check` validates book data, regenerated output, internal links/fragments, JavaScript syntax, color contrast, and cover-loader regressions.

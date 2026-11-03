@@ -676,3 +676,106 @@ details:not([open]) > .essay-body {
         transition: none !important;
     }
 }
+
+/* ---- Investment Learning (decrypted content) ---- */
+.page-invest .invest-intro {
+    max-width: 560px;
+    font-size: 14px;
+    line-height: 20px;
+    margin-bottom: 24px;
+    color: var(--color-text-muted);
+}
+
+.speaker-section {
+    margin-bottom: 32px;
+    max-width: 560px;
+}
+
+.speaker-heading {
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    line-height: 28px;
+    margin-bottom: 4px;
+}
+
+.speaker-blurb {
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--color-text-muted);
+    margin-bottom: 16px;
+}
+
+.talks-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.talk-card {
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    padding: 16px 18px;
+    background: #fff;
+    box-shadow: 0 1px 4px rgba(28,25,23,0.04);
+}
+
+.talk-title {
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 24px;
+    margin-bottom: 4px;
+}
+
+.talk-meta {
+    font-size: 13px;
+    line-height: 18px;
+    color: var(--color-text-muted);
+    margin-bottom: 8px;
+}
+
+.talk-desc {
+    font-size: 15px;
+    line-height: 22px;
+    margin-bottom: 12px;
+}
+
+.talk-actions {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 0;
+}
+
+.talk-open,
+.talk-download {
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    border-radius: 6px;
+    padding: 8px 12px;
+    cursor: pointer;
+    border: 1px solid transparent;
+}
+
+.talk-open {
+    background: var(--color-accent);
+    color: #fff;
+}
+
+.talk-open:hover {
+    background: var(--color-accent-hover);
+}
+
+.talk-download {
+    background: transparent;
+    color: var(--color-accent);
+    border-color: var(--color-border);
+}
+
+.talk-download:hover {
+    border-color: var(--color-accent);
+}

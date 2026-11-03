@@ -21,11 +21,17 @@ if (new Set(slugs).size !== slugs.length || slugs.some(slug => !/^[a-z][a-z-]*$/
 const updatedLabel = new Intl.DateTimeFormat('en', {month:'long', year:'numeric', timeZone:'UTC'}).format(new Date(site.updated));
 const renderedBooks = renderBooks(books);
 const files = new Map();
-for (const page of site.pages) {
+const publicPages = site.pages.filter(page => !page.encrypted);
+const encryptedPages = site.pages.filter(page => page.encrypted);
+for (const page of encryptedPages) {
+    if (page.slug !== 'invest') throw new Error(`Unsupported encrypted page: ${page.slug}`);
+}
+for (const page of publicPages) {
     const content = (await read(`src/pages/${page.slug}.html`)).replace('{{books}}', () => renderedBooks).trimEnd();
     const navigation = site.navigation.map(slug => `                <a href="${slug}.html"${slug === page.slug ? ' class="active" aria-current="page"' : ''}>${slug}</a>`).join('\n');
+    const safePage = Object.fromEntries(Object.entries(page).filter(([key]) => key !== 'encrypted').map(([key, value]) => [key, escapeHtml(value)]));
     const values = {
-        ...Object.fromEntries(Object.entries(page).map(([key, value]) => [key, escapeHtml(value)])),
+        ...safePage,
         name: escapeHtml(site.name), updated: site.updated, updatedLabel,
         analyticsId: site.analyticsId, navigation, content,
         scripts: page.slug === 'books' ? '    <script type="module" src="books.js"></script>' : ''
@@ -50,6 +56,9 @@ for (const [name, content] of files) {
 }
 if (stale.length) throw new Error(`Generated files are stale: ${stale.join(', ')}. Run npm run build and commit the output.`);
 if (!check && output !== root) {
-    for (const asset of ['styles.css', 'books.js', 'favicon.svg', 'photo.webp']) await copyFile(resolve(root, asset), resolve(output, asset));
+    for (const asset of ['styles.css', 'books.js', 'favicon.svg', 'photo.webp', 'invest.html']) {
+        try { await copyFile(resolve(root, asset), resolve(output, asset)); }
+        catch (error) { if (asset === 'invest.html' && error.code === 'ENOENT') continue; throw error; }
+    }
 }
-console.log(check ? 'Generated files match their sources.' : `Built ${site.pages.length} pages (${Object.values(books).flat().length} books).`);
+console.log(check ? 'Generated files match their sources.' : `Built ${publicPages.length} pages (${Object.values(books).flat().length} books; ${encryptedPages.length} encrypted).`);
